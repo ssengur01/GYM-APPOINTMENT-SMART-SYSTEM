@@ -1,0 +1,35 @@
+.tenant-info {
+  padding: 1rem 1.5rem;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.tenant-info p {
+  margin: 0;
+  color: #495057;
+}
+
+.tenant-info strong {
+  color: #212529;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tenant-info {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .tenant-info p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tenant-info {
+    padding: 0.75rem 1rem;
+  }
+
+  .tenant-info p {
+    font-size: 0.85rem;
+  }
+}

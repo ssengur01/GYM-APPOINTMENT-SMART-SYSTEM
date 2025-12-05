@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "wemIJY3fbM4=",
+  "success": true,
+  "projectFilePath": "C:\\SporSistemProje\\HashGenerator\\HashGenerator.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\SENGUR\\.nuget\\packages\\bcrypt.net-next\\4.0.3\\bcrypt.net-next.4.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

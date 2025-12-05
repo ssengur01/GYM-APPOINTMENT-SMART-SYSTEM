@@ -1,0 +1,464 @@
+.email-settings-page {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 2rem;
+  color: #333;
+}
+
+.page-description {
+  margin: 0;
+  color: #6c757d;
+  font-size: 1rem;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #c82333;
+}
+
+.btn-danger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border: 1px solid #f5c6cb;
+}
+
+.success-message {
+  background: #d4edda;
+  color: #155724;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  border: 1px solid #c3e6cb;
+}
+
+.settings-info-box {
+  background: #e7f3ff;
+  border: 1px solid #b3d9ff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.settings-info-box h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.125rem;
+  color: #004085;
+}
+
+.settings-info-box ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.settings-info-box li {
+  margin-bottom: 0.75rem;
+  color: #004085;
+  line-height: 1.5;
+}
+
+.settings-info-box li:last-child {
+  margin-bottom: 0;
+}
+
+.settings-info-box strong {
+  font-weight: 600;
+}
+
+.settings-tips-box {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.settings-tips-box h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.125rem;
+  color: #856404;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.tip-card {
+  background: white;
+  border: 1px solid #ffeaa7;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.tip-card h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.tip-card p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.tip-note {
+  margin-top: 0.75rem !important;
+  padding-top: 0.75rem;
+  border-top: 1px solid #ffeaa7;
+  font-size: 0.85rem !important;
+  color: #856404 !important;
+  font-style: italic;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.confirm-dialog {
+  max-width: 450px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-body p {
+  margin: 0 0 1rem 0;
+  color: #495057;
+  line-height: 1.5;
+}
+
+.modal-body p:last-child {
+  margin-bottom: 0;
+}
+
+.warning-text {
+  color: #856404;
+  background: #fff3cd;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #ffeaa7;
+  font-weight: 500;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-top: 1px solid #e9ecef;
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #545b62;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .email-settings-page {
+    padding: 1.5rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .page-description {
+    font-size: 0.9rem;
+  }
+
+  .btn-danger {
+    width: 100%;
+    padding: 0.6rem 1rem;
+  }
+
+  .settings-info-box,
+  .settings-tips-box {
+    padding: 1.25rem;
+  }
+
+  .settings-info-box h3,
+  .settings-tips-box h3 {
+    font-size: 1rem;
+  }
+
+  .settings-info-box li {
+    font-size: 0.9rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .tip-card {
+    padding: 0.875rem;
+  }
+
+  .tip-card h4 {
+    font-size: 0.95rem;
+  }
+
+  .tip-card p {
+    font-size: 0.85rem;
+  }
+
+  .tip-note {
+    font-size: 0.8rem !important;
+  }
+
+  .modal-content {
+    width: 95%;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-actions {
+    padding: 1.25rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .modal-body p {
+    font-size: 0.9rem;
+  }
+
+  .modal-actions {
+    gap: 0.75rem;
+  }
+
+  .btn {
+    padding: 0.45rem 0.875rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .email-settings-page {
+    padding: 1rem;
+  }
+
+  .page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .page-description {
+    font-size: 0.85rem;
+  }
+
+  .btn-danger {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.9rem;
+  }
+
+  .settings-info-box,
+  .settings-tips-box {
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .settings-info-box h3,
+  .settings-tips-box h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .settings-info-box ul {
+    padding-left: 1.25rem;
+  }
+
+  .settings-info-box li {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tips-grid {
+    gap: 0.75rem;
+  }
+
+  .tip-card {
+    padding: 0.75rem;
+  }
+
+  .tip-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .tip-card p {
+    font-size: 0.8rem;
+    margin: 0.2rem 0;
+  }
+
+  .tip-note {
+    margin-top: 0.625rem !important;
+    padding-top: 0.625rem;
+    font-size: 0.75rem !important;
+  }
+
+  .modal-content {
+    width: 98%;
+    border-radius: 6px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-actions {
+    padding: 1rem;
+  }
+
+  .modal-header h2 {
+    font-size: 1rem;
+  }
+
+  .close-btn {
+    font-size: 1.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .modal-body p {
+    font-size: 0.85rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .warning-text {
+    padding: 0.625rem;
+    font-size: 0.85rem;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .error-message,
+  .success-message {
+    padding: 0.875rem;
+    font-size: 0.9rem;
+  }
+}

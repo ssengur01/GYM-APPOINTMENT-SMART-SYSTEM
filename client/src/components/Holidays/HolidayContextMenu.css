@@ -1,0 +1,102 @@
+.holiday-context-menu {
+  position: fixed;
+  background: white;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+  min-width: 220px;
+  overflow: hidden;
+  animation: contextMenuFadeIn 0.15s ease-out;
+}
+
+@keyframes contextMenuFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.context-menu-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 14px;
+  color: #333;
+  user-select: none;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.context-menu-item:last-child {
+  border-bottom: none;
+}
+
+.context-menu-item:hover {
+  background-color: #f5f5f5;
+  padding-left: 18px;
+}
+
+.context-menu-item:active {
+  background-color: #e8e8e8;
+}
+
+.context-menu-item-danger {
+  color: #f44336;
+}
+
+.context-menu-item-danger:hover {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.context-menu-item-danger:active {
+  background-color: #ffcdd2;
+}
+
+/* Icon indicators for menu items */
+.context-menu-item::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: all 0.15s ease;
+}
+
+.context-menu-item:hover::before {
+  background-color: #2196F3;
+}
+
+.context-menu-item-danger:hover::before {
+  background-color: #f44336;
+}
+
+/* Responsive design for mobile */
+@media (max-width: 768px) {
+  .holiday-context-menu {
+    min-width: 180px;
+  }
+  
+  .context-menu-item {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .holiday-context-menu {
+    min-width: 160px;
+  }
+  
+  .context-menu-item {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

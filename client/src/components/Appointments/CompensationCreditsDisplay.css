@@ -1,0 +1,389 @@
+/* Requirements 4.1, 4.2, 4.3: Compensation Credits Display Component Styles */
+
+.compensation-credits-display {
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.compensation-credits-display h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+/* Section titles with status indicators */
+.section-title {
+  display: flex;
+  align-items: center;
+  margin: 0 0 15px 0;
+  color: #495057;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+
+.status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+/* Requirements 4.3: Visual indicators - Active: green */
+.status-indicator.active {
+  background-color: #28a745;
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+}
+
+/* Requirements 4.3: Visual indicators - Used: blue */
+.status-indicator.used {
+  background-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+/* Requirements 4.3: Visual indicators - Expired: gray */
+.status-indicator.expired {
+  background-color: #6c757d;
+  box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.2);
+}
+
+.no-credits {
+  padding: 20px;
+  text-align: center;
+  color: #6c757d;
+  background: white;
+  border-radius: 4px;
+  border: 1px dashed #dee2e6;
+}
+
+.credits-section {
+  margin-bottom: 25px;
+}
+
+.credits-section:last-of-type {
+  margin-bottom: 0;
+}
+
+.credits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Credit card base styles */
+.credit-card {
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.credit-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Requirements 4.3: Active credit card - green border */
+.credit-card.active {
+  border-left-color: #28a745;
+}
+
+/* Requirements 4.3: Used credit card - blue border */
+.credit-card.used {
+  border-left-color: #007bff;
+}
+
+/* Requirements 4.3: Expired credit card - gray border */
+.credit-card.expired {
+  border-left-color: #6c757d;
+  opacity: 0.75;
+}
+
+/* Credit card header */
+.credit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.credit-status-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Requirements 4.3: Active badge - green */
+.credit-status-badge.active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+/* Requirements 4.3: Used badge - blue */
+.credit-status-badge.used {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+/* Requirements 4.3: Expired badge - gray */
+.credit-status-badge.expired {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+.credit-duration {
+  font-size: 0.9em;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+/* Requirements 4.2: Credit information display */
+.credit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9em;
+}
+
+.info-label {
+  color: #6c757d;
+  font-weight: 500;
+  min-width: 140px;
+}
+
+.info-value {
+  color: #212529;
+  font-weight: 400;
+  text-align: right;
+  flex: 1;
+}
+
+/* Requirements 4.3: "Randevu Oluştur" button for active credits */
+.create-appointment-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95em;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.create-appointment-btn:hover {
+  background: #218838;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+.create-appointment-btn:active {
+  transform: translateY(0);
+}
+
+.compensation-note {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  border-radius: 4px;
+}
+
+.compensation-note p {
+  margin: 0;
+  color: #856404;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.compensation-note strong {
+  color: #533f03;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .compensation-credits-display {
+    padding: 18px;
+  }
+
+  .compensation-credits-display h3 {
+    font-size: 1.2em;
+  }
+
+  .section-title {
+    font-size: 1em;
+  }
+}
+
+@media (max-width: 768px) {
+  .compensation-credits-display {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .compensation-credits-display h3 {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+  }
+
+  .section-title {
+    font-size: 0.95em;
+    margin-bottom: 12px;
+  }
+
+  .credits-section {
+    margin-bottom: 20px;
+  }
+
+  .credits-list {
+    gap: 10px;
+  }
+
+  .credit-card {
+    padding: 14px;
+  }
+
+  .credit-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .info-label {
+    min-width: auto;
+    font-size: 0.9em;
+  }
+
+  .info-value {
+    text-align: left;
+    font-size: 0.9em;
+  }
+
+  .create-appointment-btn {
+    padding: 10px 16px;
+    font-size: 0.9em;
+    min-height: 44px;
+  }
+
+  .compensation-note {
+    padding: 12px;
+  }
+
+  .compensation-note p {
+    font-size: 0.85em;
+  }
+}
+
+@media (max-width: 480px) {
+  .compensation-credits-display {
+    padding: 12px;
+  }
+
+  .compensation-credits-display h3 {
+    font-size: 1em;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+  }
+
+  .status-indicator {
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+  }
+
+  .no-credits {
+    padding: 15px;
+    font-size: 0.9em;
+  }
+
+  .credit-card {
+    padding: 12px;
+  }
+
+  .credit-header {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .credit-status-badge {
+    padding: 3px 10px;
+    font-size: 0.8em;
+  }
+
+  .credit-duration {
+    font-size: 0.85em;
+  }
+
+  .info-row {
+    font-size: 0.85em;
+  }
+
+  .info-label {
+    font-size: 0.85em;
+  }
+
+  .info-value {
+    font-size: 0.85em;
+  }
+
+  .create-appointment-btn {
+    padding: 10px 14px;
+    font-size: 0.85em;
+    min-height: 44px;
+  }
+
+  .compensation-note {
+    padding: 10px;
+    margin-top: 15px;
+  }
+
+  .compensation-note p {
+    font-size: 0.8em;
+  }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+  .create-appointment-btn {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .credit-card {
+    -webkit-tap-highlight-color: rgba(40, 167, 69, 0.1);
+  }
+
+  .credit-card:active {
+    transform: scale(0.98);
+  }
+}

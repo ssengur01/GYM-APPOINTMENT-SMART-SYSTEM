@@ -1,0 +1,15 @@
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\bin\Debug\net10.0\SporSalonuRandevuSistemi.Application.deps.json
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\bin\Debug\net10.0\SporSalonuRandevuSistemi.Application.dll
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\bin\Debug\net10.0\SporSalonuRandevuSistemi.Application.pdb
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\bin\Debug\net10.0\SporSalonuRandevuSistemi.Domain.dll
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\bin\Debug\net10.0\SporSalonuRandevuSistemi.Domain.pdb
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalonuRandevuSistemi.Application.csproj.AssemblyReference.cache
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalonuRandevuSistemi.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalonuRandevuSistemi.Application.AssemblyInfoInputs.cache
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalonuRandevuSistemi.Application.AssemblyInfo.cs
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalonuRandevuSistemi.Application.csproj.CoreCompileInputs.cache
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalo.BB66D4F8.Up2Date
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalonuRandevuSistemi.Application.dll
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\refint\SporSalonuRandevuSistemi.Application.dll
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\SporSalonuRandevuSistemi.Application.pdb
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Application\obj\Debug\net10.0\ref\SporSalonuRandevuSistemi.Application.dll

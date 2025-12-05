@@ -1,0 +1,116 @@
+═══════════════════════════════════════════════════════════════════
+  Spor Salonu Randevu Sistemi - İndirme Linkleri
+═══════════════════════════════════════════════════════════════════
+
+Bu dosya, manuel kurulum için gerekli tüm yazılımların indirme linklerini içerir.
+
+───────────────────────────────────────────────────────────────────
+1. .NET 10.0 Runtime ve Hosting Bundle
+───────────────────────────────────────────────────────────────────
+
+Ana Sayfa:
+https://dotnet.microsoft.com/download/dotnet/10.0
+
+ASP.NET Core Runtime 10.0 - Windows Hosting Bundle:
+https://dotnet.microsoft.com/download/dotnet/thank-you/runtime-aspnetcore-10.0.0-windows-hosting-bundle-installer
+
+Doğrudan İndirme (Versiyon güncellenebilir):
+https://download.visualstudio.microsoft.com/download/pr/[version-specific-path]/dotnet-hosting-10.0.x-win.exe
+
+Not: Tam indirme linkini yukarıdaki ana sayfadan alın.
+
+───────────────────────────────────────────────────────────────────
+2. URL Rewrite Module 2.1
+───────────────────────────────────────────────────────────────────
+
+Ana Sayfa:
+https://www.iis.net/downloads/microsoft/url-rewrite
+
+Doğrudan İndirme (x64):
+https://download.microsoft.com/download/1/2/8/128E2E22-C1B9-44A4-BE2A-5859ED1D4592/rewrite_amd64_en-US.msi
+
+Doğrudan İndirme (x86):
+https://download.microsoft.com/download/D/8/1/D81E5DD6-1ABB-46B0-9B4B-21894E18B77F/rewrite_x86_en-US.msi
+
+───────────────────────────────────────────────────────────────────
+3. SQL Server
+───────────────────────────────────────────────────────────────────
+
+SQL Server Express (Ücretsiz):
+https://www.microsoft.com/sql-server/sql-server-downloads
+
+SQL Server 2022 Express:
+https://go.microsoft.com/fwlink/p/?linkid=2216019
+
+SQL Server 2019 Express:
+https://go.microsoft.com/fwlink/?linkid=866658
+
+───────────────────────────────────────────────────────────────────
+4. SQL Server Management Studio (SSMS) - Opsiyonel
+───────────────────────────────────────────────────────────────────
+
+Ana Sayfa:
+https://docs.microsoft.com/sql/ssms/download-sql-server-management-studio-ssms
+
+Doğrudan İndirme (En son versiyon):
+https://aka.ms/ssmsfullsetup
+
+───────────────────────────────────────────────────────────────────
+5. Windows Server (Eğer kurulu değilse)
+───────────────────────────────────────────────────────────────────
+
+Windows Server Evaluation:
+https://www.microsoft.com/evalcenter/evaluate-windows-server
+
+Windows Server 2022:
+https://www.microsoft.com/evalcenter/evaluate-windows-server-2022
+
+Windows Server 2019:
+https://www.microsoft.com/evalcenter/evaluate-windows-server-2019
+
+───────────────────────────────────────────────────────────────────
+6. Ek Araçlar (Opsiyonel)
+───────────────────────────────────────────────────────────────────
+
+Visual Studio Code:
+https://code.visualstudio.com/download
+
+Git for Windows:
+https://git-scm.com/download/win
+
+Node.js (Frontend build için):
+https://nodejs.org/en/download/
+
+───────────────────────────────────────────────────────────────────
+Kurulum Sırası
+───────────────────────────────────────────────────────────────────
+
+1. Windows Server (eğer kurulu değilse)
+2. IIS (Server Manager veya PowerShell ile)
+3. SQL Server Express
+4. .NET 10.0 Hosting Bundle
+5. URL Rewrite Module
+6. SQL Server Management Studio (opsiyonel)
+
+───────────────────────────────────────────────────────────────────
+Doğrulama
+───────────────────────────────────────────────────────────────────
+
+Kurulumları tamamladıktan sonra:
+
+cd deployment-package\prerequisites
+.\verify-prerequisites.ps1
+
+───────────────────────────────────────────────────────────────────
+Notlar
+───────────────────────────────────────────────────────────────────
+
+• Tüm kurulumları Administrator olarak yapın
+• Kurulumlar sonrası IIS'i yeniden başlatın
+• Bazı kurulumlar sunucu yeniden başlatması gerektirebilir
+• İndirme linkleri zaman içinde değişebilir
+• En güncel linkleri ana sayfalardan kontrol edin
+
+───────────────────────────────────────────────────────────────────
+Son Güncelleme: 2025-11-28
+───────────────────────────────────────────────────────────────────

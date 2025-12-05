@@ -1,0 +1,533 @@
+.calendar-container {
+  padding: 20px;
+}
+
+.calendar-header {
+  margin-bottom: 30px;
+}
+
+.calendar-header h1 {
+  margin-bottom: 20px;
+}
+
+.calendar-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.view-switcher {
+  display: flex;
+  gap: 10px;
+}
+
+.view-switcher button {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #212529;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.view-switcher button:hover {
+  background: #f5f5f5;
+}
+
+.view-switcher button.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.navigation-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.navigation-controls button {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: white;
+  color: #212529;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.navigation-controls button:hover {
+  background: #f5f5f5;
+}
+
+/* Daily View */
+.daily-view h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.calendar-grid {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.grid-header {
+  display: flex;
+  background: #f8f9fa;
+  border-bottom: 2px solid #ddd;
+}
+
+.time-column-header {
+  width: 100px;
+  padding: 15px;
+  font-weight: bold;
+  border-right: 1px solid #ddd;
+}
+
+.room-column-header {
+  flex: 1;
+  padding: 15px;
+  font-weight: bold;
+  text-align: center;
+  border-right: 1px solid #ddd;
+}
+
+.room-column-header:last-child {
+  border-right: none;
+}
+
+.grid-body {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.time-row {
+  display: flex;
+  border-bottom: 1px solid #eee;
+}
+
+.time-row:last-child {
+  border-bottom: none;
+}
+
+.time-cell {
+  width: 100px;
+  padding: 15px;
+  border-right: 1px solid #ddd;
+  font-weight: 500;
+  background: #fafafa;
+}
+
+.calendar-cell {
+  flex: 1;
+  padding: 10px;
+  min-height: 80px;
+  border-right: 1px solid #eee;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.calendar-cell:hover {
+  background: #f8f9fa;
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-cell:last-child {
+  border-right: none;
+}
+
+.cell-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.occupancy-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9em;
+}
+
+.occupancy-info span {
+  display: block;
+}
+
+.occupancy-info .occupied {
+  color: #dc3545;
+  font-weight: 500;
+}
+
+.occupancy-info .available {
+  color: #28a745;
+}
+
+.occupancy-info .capacity {
+  color: #6c757d;
+  font-size: 0.85em;
+}
+
+/* Status Colors */
+.status-available {
+  background-color: #d4edda;
+  border-left: 4px solid #28a745;
+}
+
+.status-almost-full {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+}
+
+.status-full {
+  background-color: #f8d7da;
+  border-left: 4px solid #dc3545;
+}
+
+/* Weekly View */
+.weekly-view h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.day-column {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.day-header {
+  background: #f8f9fa;
+  padding: 15px;
+  text-align: center;
+  border-bottom: 2px solid #ddd;
+}
+
+.day-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.day-date {
+  font-size: 1.5em;
+  color: #007bff;
+}
+
+.day-content {
+  padding: 10px;
+}
+
+.room-summary {
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.room-summary:hover {
+  transform: translateX(5px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.room-summary:last-child {
+  margin-bottom: 0;
+}
+
+.room-name {
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.room-stats {
+  font-size: 0.9em;
+  color: #6c757d;
+}
+
+/* Monthly View */
+.monthly-view h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.month-cell {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  min-height: 100px;
+  border-left: 4px solid transparent;
+  transition: all 0.2s;
+}
+
+.month-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.cell-date {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #007bff;
+}
+
+.cell-summary {
+  font-size: 0.85em;
+  color: #6c757d;
+}
+
+.cell-summary div {
+  margin-bottom: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .week-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .calendar-container {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .calendar-grid {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .grid-body {
+    max-height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 10px;
+  }
+
+  .calendar-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+  }
+
+  .calendar-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .view-switcher,
+  .navigation-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .view-switcher button,
+  .navigation-controls button {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .week-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .month-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .time-column-header,
+  .time-cell {
+    width: 60px;
+    padding: 10px 5px;
+    font-size: 0.85em;
+  }
+
+  .room-column-header {
+    padding: 10px;
+    font-size: 0.9em;
+  }
+
+  .calendar-cell {
+    min-height: 60px;
+    padding: 5px;
+  }
+
+  .occupancy-info {
+    font-size: 0.75em;
+    gap: 3px;
+  }
+
+  .day-header {
+    padding: 10px;
+  }
+
+  .day-name {
+    font-size: 0.9em;
+  }
+
+  .day-date {
+    font-size: 1.2em;
+  }
+
+  .room-summary {
+    padding: 8px;
+    margin-bottom: 6px;
+  }
+
+  .room-name {
+    font-size: 0.9em;
+  }
+
+  .room-stats {
+    font-size: 0.8em;
+  }
+
+  .month-cell {
+    padding: 10px;
+    min-height: 80px;
+  }
+
+  .cell-date {
+    font-size: 1em;
+    margin-bottom: 8px;
+  }
+
+  .cell-summary {
+    font-size: 0.75em;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-container {
+    padding: 8px;
+  }
+
+  .calendar-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .view-switcher button,
+  .navigation-controls button {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .month-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .week-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .time-column-header,
+  .time-cell {
+    width: 50px;
+    padding: 8px 3px;
+    font-size: 0.75em;
+  }
+
+  .room-column-header {
+    padding: 8px 5px;
+    font-size: 0.8em;
+  }
+
+  .calendar-cell {
+    min-height: 50px;
+    padding: 3px;
+  }
+
+  .occupancy-info {
+    font-size: 0.7em;
+  }
+
+  .day-header {
+    padding: 8px;
+  }
+
+  .day-name {
+    font-size: 0.8em;
+  }
+
+  .day-date {
+    font-size: 1em;
+  }
+
+  .day-content {
+    padding: 6px;
+  }
+
+  .room-summary {
+    padding: 6px;
+    margin-bottom: 4px;
+  }
+
+  .room-name {
+    font-size: 0.85em;
+  }
+
+  .room-stats {
+    font-size: 0.75em;
+  }
+
+  .month-cell {
+    padding: 8px;
+    min-height: 70px;
+  }
+
+  .cell-date {
+    font-size: 0.9em;
+    margin-bottom: 6px;
+  }
+
+  .cell-summary {
+    font-size: 0.7em;
+  }
+
+  .cell-summary div {
+    margin-bottom: 3px;
+  }
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.1em;
+  color: #6c757d;
+}

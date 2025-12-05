@@ -1,0 +1,147 @@
+.email-history-table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.email-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.email-history-table thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.email-history-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  white-space: nowrap;
+}
+
+.email-history-table tbody tr {
+  border-bottom: 1px solid #dee2e6;
+  transition: background-color 0.2s;
+}
+
+.email-history-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.email-history-table tbody tr.failed-row {
+  background-color: #fff5f5;
+}
+
+.email-history-table tbody tr.failed-row:hover {
+  background-color: #ffe5e5;
+}
+
+.email-history-table td {
+  padding: 12px 16px;
+  color: #212529;
+}
+
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.customer-name {
+  font-weight: 500;
+  color: #212529;
+}
+
+.customer-email {
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.status-sent {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.status-failed {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.status-badge.status-cancelled {
+  background-color: #e2e3e5;
+  color: #383d41;
+}
+
+.error-tooltip {
+  display: inline-block;
+  margin-left: 8px;
+  cursor: help;
+  font-size: 16px;
+}
+
+.retry-count {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: #ffc107;
+  color: #000;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.email-history-loading,
+.email-history-empty {
+  padding: 40px;
+  text-align: center;
+  color: #6c757d;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.email-history-loading p,
+.email-history-empty p {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .email-history-table {
+    font-size: 12px;
+  }
+
+  .email-history-table th,
+  .email-history-table td {
+    padding: 8px 12px;
+  }
+
+  .customer-email {
+    display: none;
+  }
+
+  .status-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}

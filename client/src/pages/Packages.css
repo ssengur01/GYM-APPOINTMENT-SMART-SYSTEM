@@ -1,0 +1,85 @@
+.packages-page {
+  padding: 20px;
+}
+
+.package-info {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.package-info h3 {
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.package-info p {
+  margin: 4px 0;
+  color: #495057;
+}
+
+/* Action Buttons */
+.btn-warning {
+  background-color: #ffc107;
+  color: #000;
+  border: 1px solid #ffc107;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+  border-color: #d39e00;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: #fff;
+  border: 1px solid #28a745;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.data-table td button {
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .packages-page {
+    padding: 10px;
+  }
+
+  .package-info {
+    padding: 12px;
+  }
+
+  .package-info h3 {
+    font-size: 1rem;
+  }
+
+  .package-info p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .packages-page {
+    padding: 8px;
+  }
+
+  .package-info {
+    padding: 10px;
+  }
+
+  .package-info h3 {
+    font-size: 0.95rem;
+  }
+
+  .package-info p {
+    font-size: 0.85rem;
+  }
+}

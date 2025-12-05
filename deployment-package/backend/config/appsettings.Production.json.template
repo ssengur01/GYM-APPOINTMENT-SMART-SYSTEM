@@ -1,0 +1,48 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=YOUR_SQL_SERVER_ADDRESS;Database=SporSalonuRandevuDB;User Id=YOUR_SQL_USERNAME;Password=YOUR_SQL_PASSWORD;TrustServerCertificate=True;MultipleActiveResultSets=true;Min Pool Size=5;Max Pool Size=100;Pooling=true;Connection Timeout=30"
+  },
+  "Jwt": {
+    "Key": "REPLACE_WITH_SECURE_KEY_AT_LEAST_32_CHARACTERS_LONG",
+    "Issuer": "SporSalonuRandevuSistemi",
+    "Audience": "SporSalonuRandevuSistemiUsers",
+    "ExpirationHours": "24"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Warning",
+      "Microsoft.AspNetCore": "Warning",
+      "Microsoft.EntityFrameworkCore": "Error",
+      "Microsoft.EntityFrameworkCore.Database.Command": "Error",
+      "SporSalonuRandevuSistemi": "Information"
+    },
+    "File": {
+      "Path": "logs/app-.log",
+      "RollingInterval": "Day",
+      "RetainedFileCountLimit": 30,
+      "FileSizeLimitBytes": 10485760,
+      "RollOnFileSizeLimit": true
+    },
+    "Console": {
+      "IncludeScopes": true,
+      "TimestampFormat": "yyyy-MM-dd HH:mm:ss "
+    }
+  },
+  "AllowedHosts": "*",
+  "Cors": {
+    "AllowedOrigins": [
+      "http://YOUR_FRONTEND_URL",
+      "http://YOUR_SERVER_IP",
+      "http://45.13.190.241"
+    ]
+  },
+  "EmailReminder": {
+    "CheckIntervalMinutes": 5,
+    "HoursBeforeAppointment": 24,
+    "MaxRetryCount": 3,
+    "BatchSize": 50
+  },
+  "Encryption": {
+    "Key": "REPLACE_WITH_SECURE_ENCRYPTION_KEY_AT_LEAST_32_CHARACTERS_LONG"
+  }
+}

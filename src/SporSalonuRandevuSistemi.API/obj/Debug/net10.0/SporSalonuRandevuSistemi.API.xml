@@ -1,0 +1,552 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SporSalonuRandevuSistemi.API</name>
+    </assembly>
+    <members>
+        <member name="T:SporSalonuRandevuSistemi.API.Attributes.TenantAuthorizeAttribute">
+            <summary>
+            Authorization attribute that ensures the user can only access data within their tenant
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.AppointmentController.CreateCompensationAppointment(SporSalonuRandevuSistemi.Application.DTOs.CreateAppointmentDto)">
+            <summary>
+            Creates a compensation appointment using available credit.
+            Requirements: 5.1, 5.2, 5.3, 5.5
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.AppointmentController.CancelAppointment(System.Int32)">
+            <summary>
+            Cancels an appointment and creates compensation credit.
+            Requirements: 1.1, 2.1, 2.2, 2.3, 2.4
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.AppointmentController.GetCustomerCompensationCredits(System.Int32)">
+            <summary>
+            Gets active compensation credits for a customer.
+            Requirements: 4.1, 4.2, 4.3
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.AppointmentController.GetCancelledAppointmentsReport(System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Gets cancelled appointments report with optional date range filtering.
+            Requirements: 7.1, 7.2
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.AppointmentController.GetCompensationCreditsGrouped(System.Nullable{System.Int32})">
+            <summary>
+            Gets compensation credits grouped by status (active, used, expired).
+            Requirements: 7.3
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.AppointmentController.GetCompensationStatistics(System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Gets compensation credit statistics.
+            Requirements: 7.4
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.CustomerController.GetExpiringPackages(System.Int32)">
+            <summary>
+            Paketi bitmek üzere olan müşterileri getirir (7 gün veya daha az kalan)
+            </summary>
+            <remarks>
+            Bu endpoint, eğitim paketi bitiş tarihine 7 gün veya daha az kalmış olan
+            aktif müşterileri listeler. Dashboard'da uyarı amaçlı kullanılır.
+            
+            **Örnek Yanıt:**
+            
+                [
+                  {
+                    "customerPackageId": 15,
+                    "customerId": 5,
+                    "customerName": "Ahmet Yılmaz",
+                    "phoneNumber": "555-1234",
+                    "packageId": 2,
+                    "packageName": "Aylık Paket",
+                    "startDate": "2024-11-01T00:00:00",
+                    "endDate": "2024-12-05T00:00:00",
+                    "daysRemaining": 5,
+                    "remainingLessons": 3,
+                    "totalLessons": 12
+                  }
+                ]
+            
+            </remarks>
+            <param name="daysThreshold">Kaç gün kala uyarı verileceği (varsayılan: 7)</param>
+            <returns>Paketi bitmek üzere olan müşteriler listesi</returns>
+            <response code="200">Liste başarıyla getirildi</response>
+            <response code="400">Geçersiz istek</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.CustomerController.ConfirmPackageExpiration(System.Int32)">
+            <summary>
+            Müşteri paketinin bittiğini onaylar ve pasif hale getirir
+            </summary>
+            <remarks>
+            Bu endpoint, süresi dolan bir müşteri paketini pasif hale getirir (IsActive = false).
+            Paket veritabanında kalır ancak artık aktif paket olarak görünmez.
+            
+            **Örnek İstek:**
+            
+                POST /api/customer/packages/15/confirm-expiration
+            
+            </remarks>
+            <param name="customerPackageId">Müşteri paket ID'si</param>
+            <returns>İşlem sonucu</returns>
+            <response code="200">Paket başarıyla pasif hale getirildi</response>
+            <response code="404">Paket bulunamadı</response>
+            <response code="400">Geçersiz istek</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.CustomerController.ExtendPackage(System.Int32,SporSalonuRandevuSistemi.Application.DTOs.ExtendPackageDto)">
+            <summary>
+            Müşteri paketini uzatır
+            </summary>
+            <remarks>
+            Bu endpoint, bir müşteri paketinin bitiş tarihini seçilen eğitim paketinin süresi kadar uzatır.
+            
+            **Örnek İstek:**
+            
+                POST /api/customer/packages/15/extend
+                {
+                  "educationPackageId": 2
+                }
+            
+            **Örnek Yanıt:**
+            
+                {
+                  "message": "Paket 'Aylık Paket' ile uzatıldı (30 gün)",
+                  "newEndDate": "2025-01-15T00:00:00",
+                  "extensionDays": 30
+                }
+            
+            </remarks>
+            <param name="customerPackageId">Müşteri paket ID'si</param>
+            <param name="dto">Uzatma bilgileri (seçilen paket ID'si)</param>
+            <returns>İşlem sonucu ve yeni bitiş tarihi</returns>
+            <response code="200">Paket başarıyla uzatıldı</response>
+            <response code="404">Paket bulunamadı</response>
+            <response code="400">Geçersiz istek</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailReminderController.GetHistory(System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Get reminder history with date range filter
+            </summary>
+            <param name="startDate">Start date for filtering (optional, defaults to 30 days ago)</param>
+            <param name="endDate">End date for filtering (optional, defaults to today)</param>
+            <returns>List of email reminders</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailReminderController.GetById(System.Int32)">
+            <summary>
+            Get specific reminder details by ID
+            </summary>
+            <param name="id">Email reminder ID</param>
+            <returns>Email reminder details</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailSettingsController.GetSettings">
+            <summary>
+            Get current tenant's email settings
+            </summary>
+            <returns>Email settings or null if not configured</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailSettingsController.SaveSettings(SporSalonuRandevuSistemi.Application.DTOs.SaveEmailSettingsDto)">
+            <summary>
+            Save or update email settings for current tenant
+            </summary>
+            <param name="dto">Email settings to save</param>
+            <returns>Saved email settings</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailSettingsController.TestConnection">
+            <summary>
+            Send a test email to verify SMTP settings
+            </summary>
+            <returns>Success status</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailSettingsController.DeleteSettings">
+            <summary>
+            Delete email settings for current tenant
+            </summary>
+            <returns>Success status</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailTemplateController.GetTemplate">
+            <summary>
+            Get current tenant's email template
+            </summary>
+            <returns>Email template or null if not configured</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailTemplateController.SaveTemplate(SporSalonuRandevuSistemi.Application.DTOs.SaveEmailTemplateDto)">
+            <summary>
+            Save or update email template for current tenant
+            </summary>
+            <param name="dto">Email template to save</param>
+            <returns>Saved email template</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailTemplateController.GetDefaultTemplate">
+            <summary>
+            Get default email template
+            </summary>
+            <returns>Default email template</returns>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.EmailTemplateController.PreviewTemplate(System.Int32)">
+            <summary>
+            Preview rendered email template for a specific appointment
+            </summary>
+            <param name="appointmentId">Appointment ID to preview</param>
+            <returns>Rendered email body</returns>
+        </member>
+        <member name="T:SporSalonuRandevuSistemi.API.Controllers.ShiftController">
+            <summary>
+            Vardiya tanımları ve atamalarını yönetir
+            </summary>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.CreateShiftDefinition(SporSalonuRandevuSistemi.Application.DTOs.CreateShiftDefinitionDto)">
+            <summary>
+            Yeni vardiya tanımı oluşturur
+            </summary>
+            <remarks>
+            Vardiya tanımı, eğitmenlerin çalışma saatlerini belirler (örn: Sabahçı, Öğlenci, Akşamcı).
+            
+            **Örnek İstek:**
+            
+                POST /api/shift/definitions
+                {
+                  "name": "Sabahçı",
+                  "startTime": "08:00:00",
+                  "endTime": "16:00:00"
+                }
+            
+            </remarks>
+            <param name="dto">Vardiya tanım bilgileri</param>
+            <returns>Oluşturulan vardiya tanımı</returns>
+            <response code="201">Vardiya tanımı başarıyla oluşturuldu</response>
+            <response code="400">Geçersiz istek - Vardiya adı boş veya başlangıç saati bitiş saatinden sonra</response>
+            <response code="401">Yetkilendirme hatası</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.GetShiftDefinition(System.Int32)">
+            <summary>
+            Belirtilen ID'ye sahip vardiya tanımını getirir
+            </summary>
+            <param name="id">Vardiya tanım ID</param>
+            <returns>Vardiya tanımı</returns>
+            <response code="200">Vardiya tanımı başarıyla getirildi</response>
+            <response code="400">Geçersiz istek</response>
+            <response code="404">Vardiya tanımı bulunamadı</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.GetAllShiftDefinitions">
+            <summary>
+            Tenant'a ait tüm vardiya tanımlarını getirir
+            </summary>
+            <remarks>
+            Vardiya tanımları ID sırasına göre sıralanmış olarak döner.
+            </remarks>
+            <returns>Vardiya tanımları listesi</returns>
+            <response code="200">Vardiya tanımları başarıyla getirildi</response>
+            <response code="400">Geçersiz istek</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.UpdateShiftDefinition(System.Int32,SporSalonuRandevuSistemi.Application.DTOs.UpdateShiftDefinitionDto)">
+            <summary>
+            Vardiya tanımını günceller
+            </summary>
+            <remarks>
+            **Örnek İstek:**
+            
+                PUT /api/shift/definitions/1
+                {
+                  "name": "Sabahçı (Güncellenmiş)",
+                  "startTime": "09:00:00",
+                  "endTime": "17:00:00"
+                }
+            
+            </remarks>
+            <param name="id">Vardiya tanım ID</param>
+            <param name="dto">Güncellenmiş vardiya tanım bilgileri</param>
+            <returns>Güncellenmiş vardiya tanımı</returns>
+            <response code="200">Vardiya tanımı başarıyla güncellendi</response>
+            <response code="400">Geçersiz istek - Vardiya adı boş veya başlangıç saati bitiş saatinden sonra</response>
+            <response code="404">Vardiya tanımı bulunamadı</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.DeleteShiftDefinition(System.Int32)">
+            <summary>
+            Vardiya tanımını siler
+            </summary>
+            <remarks>
+            Aktif atamaları olan vardiya tanımları silinemez.
+            </remarks>
+            <param name="id">Vardiya tanım ID</param>
+            <returns>Silme sonucu</returns>
+            <response code="200">Vardiya tanımı başarıyla silindi</response>
+            <response code="400">Geçersiz istek - Vardiya tanımının aktif atamaları var</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.AssignMonthlyShifts(SporSalonuRandevuSistemi.Application.DTOs.AssignMonthlyShiftsDto)">
+            <summary>
+            Eğitmene aylık vardiya ataması yapar
+            </summary>
+            <remarks>
+            Bu endpoint, belirtilen eğitmene bir ay boyunca vardiya ataması yapar.
+            
+            **Otomatik Rotasyon:**
+            - UseRotation=true olduğunda, sistem haftalık olarak vardiyaları döngüsel şekilde atar
+            - İlk hafta başlangıç vardiyası ile başlar, sonraki haftalarda sırayla diğer vardiyalar atanır
+            - Tatil günleri ve Pazar günleri atlanır
+            - Hafta hesaplaması Pazartesi bazlıdır
+            
+            **Manuel Atama:**
+            - UseRotation=false veya belirtilmediğinde, mevcut atama mantığı kullanılır
+            
+            **Mevcut Atamalar:**
+            - Aynı eğitmen için aynı aydaki mevcut atamalar silinir ve yenileri oluşturulur
+            - Diğer eğitmenlerin atamaları etkilenmez
+            
+            **Örnek İstek (Rotasyon ile):**
+            
+                POST /api/shift/assignments/monthly
+                {
+                  "trainerId": 5,
+                  "year": 2024,
+                  "month": 12,
+                  "useRotation": true,
+                  "startingShiftId": 1
+                }
+            
+            **Örnek İstek (Manuel):**
+            
+                POST /api/shift/assignments/monthly
+                {
+                  "trainerId": 5,
+                  "year": 2024,
+                  "month": 12,
+                  "useRotation": false
+                }
+            
+            **Örnek Başarılı Yanıt:**
+            
+                {
+                  "message": "Aylık vardiya ataması başarılı",
+                  "count": 22,
+                  "assignments": [
+                    {
+                      "id": 101,
+                      "trainerId": 5,
+                      "shiftDefinitionId": 1,
+                      "date": "2024-12-02T00:00:00",
+                      "shiftName": "Sabahçı",
+                      "startTime": "08:00:00",
+                      "endTime": "16:00:00"
+                    }
+                  ]
+                }
+            
+            **Hata Kodları:**
+            - 400: Atama bilgileri gereklidir
+            - 400: Geçerli bir eğitmen ID'si gereklidir
+            - 400: Geçerli bir yıl giriniz (2020-2100)
+            - 400: Ay 1-12 arasında olmalıdır
+            - 400: Rotasyon için başlangıç vardiyası seçilmelidir
+            - 400: Belirtilen eğitmen bulunamadı
+            - 400: Belirtilen vardiya tanımı bulunamadı
+            - 400: Tenant bilgisi gereklidir
+            - 400: Bu tenant için vardiya tanımı bulunmamaktadır
+            - 500: Aylık vardiya ataması başarısız (beklenmeyen hata)
+            
+            </remarks>
+            <param name="dto">Aylık vardiya atama bilgileri</param>
+            <returns>Oluşturulan vardiya atamaları listesi</returns>
+            <response code="200">Vardiya ataması başarılı</response>
+            <response code="400">Geçersiz istek veya validasyon hatası</response>
+            <response code="401">Yetkilendirme hatası</response>
+            <response code="500">Sunucu hatası</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.GetTrainerShifts(System.Int32,System.Nullable{System.DateTime},System.Nullable{System.DateTime})">
+            <summary>
+            Eğitmenin belirtilen tarih aralığındaki vardiyalarını getirir
+            </summary>
+            <remarks>
+            **Örnek İstek:**
+            
+                GET /api/shift/assignments/trainer/5?startDate=2024-12-01&amp;endDate=2024-12-31
+            
+            **Örnek Yanıt:**
+            
+                [
+                  {
+                    "id": 101,
+                    "trainerId": 5,
+                    "shiftDefinitionId": 1,
+                    "date": "2024-12-02T00:00:00",
+                    "isHoliday": false,
+                    "isOvertimeWork": false,
+                    "shiftName": "Sabahçı",
+                    "startTime": "08:00:00",
+                    "endTime": "16:00:00"
+                  }
+                ]
+            
+            **Hata Kodları:**
+            - 400: Geçerli bir eğitmen ID'si gereklidir
+            - 400: Başlangıç tarihi bitiş tarihinden önce olmalıdır
+            
+            </remarks>
+            <param name="trainerId">Eğitmen ID</param>
+            <param name="startDate">Başlangıç tarihi (opsiyonel, varsayılan: bugün)</param>
+            <param name="endDate">Bitiş tarihi (opsiyonel, varsayılan: 1 ay sonra)</param>
+            <returns>Vardiya atamaları listesi</returns>
+            <response code="200">Vardiyalar başarıyla getirildi</response>
+            <response code="400">Geçersiz istek</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.GetTrainerShiftForDate(System.Int32,System.DateTime)">
+            <summary>
+            Eğitmenin belirtilen tarihteki vardiyasını getirir
+            </summary>
+            <remarks>
+            **Örnek İstek:**
+            
+                GET /api/shift/assignments/trainer/5/date/2024-12-15
+            
+            **Hata Kodları:**
+            - 400: Geçerli bir eğitmen ID'si gereklidir
+            - 404: Bu tarih için vardiya ataması bulunamadı
+            
+            </remarks>
+            <param name="trainerId">Eğitmen ID</param>
+            <param name="date">Tarih</param>
+            <returns>Vardiya ataması</returns>
+            <response code="200">Vardiya başarıyla getirildi</response>
+            <response code="400">Geçersiz istek</response>
+            <response code="404">Vardiya bulunamadı</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.CreateShiftAssignment(SporSalonuRandevuSistemi.Application.DTOs.CreateShiftAssignmentDto)">
+            <summary>
+            Manuel vardiya ataması oluşturur
+            </summary>
+            <remarks>
+            Stüdyo yöneticisi belirli bir eğitmene, belirli bir tarihe manuel olarak vardiya ataması yapabilir.
+            
+            **Örnek İstek:**
+            
+                POST /api/shift/assignments
+                {
+                  "trainerId": 5,
+                  "shiftDefinitionId": 2,
+                  "date": "2024-12-20T00:00:00",
+                  "isHoliday": false,
+                  "isOvertimeWork": false
+                }
+            
+            **Hata Kodları:**
+            - 400: Eğitmen ID gereklidir
+            - 400: Vardiya tanım ID gereklidir
+            - 400: Tarih gereklidir
+            - 400: Belirtilen eğitmen bulunamadı
+            - 400: Belirtilen vardiya tanımı bulunamadı
+            - 400: Bu eğitmen için bu tarihte zaten bir vardiya ataması bulunmaktadır
+            
+            </remarks>
+            <param name="dto">Vardiya atama bilgileri</param>
+            <returns>Oluşturulan vardiya ataması</returns>
+            <response code="201">Vardiya ataması başarıyla oluşturuldu</response>
+            <response code="400">Geçersiz istek</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.GetShiftAssignment(System.Int32)">
+            <summary>
+            Belirtilen ID'ye sahip vardiya atamasını getirir
+            </summary>
+            <param name="id">Vardiya atama ID</param>
+            <returns>Vardiya ataması</returns>
+            <response code="200">Vardiya ataması başarıyla getirildi</response>
+            <response code="404">Vardiya ataması bulunamadı</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.UpdateShiftAssignment(System.Int32,SporSalonuRandevuSistemi.Application.DTOs.UpdateShiftAssignmentDto)">
+            <summary>
+            Vardiya atamasını günceller
+            </summary>
+            <remarks>
+            Stüdyo yöneticisi mevcut bir vardiya atamasını düzenleyebilir (vardiya değişikliği, tarih değişikliği vb.).
+            
+            **Örnek İstek:**
+            
+                PUT /api/shift/assignments/101
+                {
+                  "shiftDefinitionId": 3,
+                  "date": "2024-12-21T00:00:00",
+                  "isHoliday": false,
+                  "isOvertimeWork": true
+                }
+            
+            **Hata Kodları:**
+            - 400: Vardiya tanım ID gereklidir
+            - 400: Belirtilen vardiya tanımı bulunamadı
+            - 400: Yeni tarih için zaten vardiya ataması var
+            - 404: Vardiya ataması bulunamadı
+            
+            </remarks>
+            <param name="id">Atama ID</param>
+            <param name="dto">Güncellenmiş vardiya atama bilgileri</param>
+            <returns>Güncellenmiş vardiya ataması</returns>
+            <response code="200">Vardiya ataması başarıyla güncellendi</response>
+            <response code="400">Geçersiz istek</response>
+            <response code="404">Vardiya ataması bulunamadı</response>
+        </member>
+        <member name="M:SporSalonuRandevuSistemi.API.Controllers.ShiftController.DeleteShiftAssignment(System.Int32)">
+            <summary>
+            Vardiya atamasını siler
+            </summary>
+            <remarks>
+            **Örnek İstek:**
+            
+                DELETE /api/shift/assignments/101
+            
+            **Hata Kodları:**
+            - 400: Geçerli bir atama ID'si gereklidir
+            - 404: Vardiya ataması bulunamadı
+            
+            </remarks>
+            <param name="id">Atama ID</param>
+            <returns>Silme sonucu</returns>
+            <response code="200">Vardiya ataması başarıyla silindi</response>
+            <response code="400">Geçersiz istek</response>
+            <response code="404">Vardiya ataması bulunamadı</response>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>

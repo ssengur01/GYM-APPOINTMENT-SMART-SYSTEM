@@ -1,0 +1,11 @@
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\bin\Release\net10.0\SporSalonuRandevuSistemi.Domain.deps.json
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\bin\Release\net10.0\SporSalonuRandevuSistemi.Domain.dll
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\bin\Release\net10.0\SporSalonuRandevuSistemi.Domain.pdb
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\SporSalonuRandevuSistemi.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\SporSalonuRandevuSistemi.Domain.AssemblyInfoInputs.cache
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\SporSalonuRandevuSistemi.Domain.AssemblyInfo.cs
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\SporSalonuRandevuSistemi.Domain.csproj.CoreCompileInputs.cache
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\SporSalonuRandevuSistemi.Domain.dll
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\refint\SporSalonuRandevuSistemi.Domain.dll
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\SporSalonuRandevuSistemi.Domain.pdb
+C:\SporSistemProje\src\SporSalonuRandevuSistemi.Domain\obj\Release\net10.0\ref\SporSalonuRandevuSistemi.Domain.dll

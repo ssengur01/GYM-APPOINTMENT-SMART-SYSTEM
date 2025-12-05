@@ -1,0 +1,415 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  font-size: 2em;
+  cursor: pointer;
+  color: #6c757d;
+  line-height: 1;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-button:hover {
+  color: #000;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1em;
+  transition: border-color 0.3s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.form-control:disabled {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.customer-dropdown {
+  position: absolute;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  width: calc(100% - 40px);
+  z-index: 1001;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.customer-item {
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.customer-item:hover {
+  background: #f8f9fa;
+}
+
+.customer-item.selected {
+  background: #007bff;
+  color: white;
+}
+
+.no-results {
+  padding: 10px;
+  text-align: center;
+  color: #6c757d;
+}
+
+.package-info {
+  background: #e7f3ff;
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border-left: 4px solid #007bff;
+}
+
+.package-info h4 {
+  margin: 0 0 10px 0;
+  color: #007bff;
+}
+
+.package-info p {
+  margin: 0;
+  color: #333;
+}
+
+.compensation-info {
+  margin-top: 8px;
+  padding: 10px;
+  background: #fff3cd;
+  border-radius: 4px;
+  border-left: 4px solid #ffc107;
+}
+
+.compensation-info small {
+  display: block;
+  color: #856404;
+}
+
+.compensation-note {
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.trainer-availability-info {
+  margin-top: 10px;
+}
+
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9em;
+}
+
+.availability-badge.available {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.availability-badge.not-available {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.status-icon {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 20px;
+  border-top: 1px solid #ddd;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s;
+}
+
+.btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #0056b3;
+}
+
+.btn-primary:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #545b62;
+}
+
+.error-message {
+  background: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  border: 1px solid #f5c6cb;
+}
+
+.lesson-day-info {
+  margin-top: 8px;
+}
+
+.lesson-day-info small {
+  display: block;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.lesson-day-info .text-success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.lesson-day-info .text-danger {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.lesson-day-info .text-info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .modal-content {
+    max-width: 550px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    max-width: 95%;
+    max-height: 95vh;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 15px;
+  }
+
+  .modal-header h2 {
+    font-size: 1.2em;
+  }
+
+  .customer-dropdown {
+    width: calc(100% - 30px);
+  }
+
+  .form-group label {
+    font-size: 0.95em;
+  }
+
+  .form-control {
+    font-size: 0.95em;
+    padding: 9px;
+  }
+
+  .package-info,
+  .compensation-info {
+    padding: 12px;
+  }
+
+  .package-info h4 {
+    font-size: 1em;
+  }
+
+  .package-info p,
+  .compensation-info small {
+    font-size: 0.9em;
+  }
+
+  .availability-badge {
+    padding: 6px 12px;
+    font-size: 0.85em;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1;
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-content {
+    width: 98%;
+    max-height: 98vh;
+    border-radius: 6px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 12px;
+  }
+
+  .modal-header h2 {
+    font-size: 1.1em;
+  }
+
+  .close-button {
+    font-size: 1.5em;
+    width: 25px;
+    height: 25px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-group label {
+    font-size: 0.9em;
+    margin-bottom: 6px;
+  }
+
+  .form-control {
+    font-size: 0.9em;
+    padding: 8px;
+  }
+
+  .customer-dropdown {
+    max-height: 150px;
+  }
+
+  .customer-item {
+    padding: 8px;
+    font-size: 0.9em;
+  }
+
+  .package-info,
+  .compensation-info {
+    padding: 10px;
+  }
+
+  .package-info h4 {
+    font-size: 0.95em;
+    margin-bottom: 8px;
+  }
+
+  .package-info p,
+  .compensation-info small {
+    font-size: 0.85em;
+  }
+
+  .availability-badge {
+    padding: 5px 10px;
+    font-size: 0.8em;
+  }
+
+  .modal-footer {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 9px 16px;
+    font-size: 0.9em;
+    min-width: 100px;
+  }
+
+  .error-message {
+    padding: 10px;
+    font-size: 0.9em;
+  }
+}
